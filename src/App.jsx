@@ -7,10 +7,13 @@ import RulesInfo from './components/RulesInfo';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ChatIcon from './components/ChatIcon';
+import Loading from './components/Loading';
+import BackToTop from './components/BackToTop';
 
 function App() {
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-black">
+      <Loading />
       <Header />
       <Hero />
       <Services />
@@ -19,6 +22,7 @@ function App() {
       <Contact />
       <Footer />
       <ChatIcon />
+      <BackToTop />
     </div>
   );
 }

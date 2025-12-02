@@ -1,18 +1,50 @@
 import React from 'react';
 
 const Footer = () => {
+  const handleSmoothScroll = (e, targetId) => {
+    e.preventDefault();
+    const element = document.querySelector(targetId);
+    if (element) {
+      const headerHeight = 80; // Approximate header height
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+      const startPosition = window.pageYOffset;
+      const distance = offsetPosition - startPosition;
+      const duration = 1200; // Slower duration in milliseconds
+      let start = null;
+
+      const easeInOutCubic = (t) => {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      };
+
+      const animation = (currentTime) => {
+        if (start === null) start = currentTime;
+        const timeElapsed = currentTime - start;
+        const progress = Math.min(timeElapsed / duration, 1);
+        const ease = easeInOutCubic(progress);
+        
+        window.scrollTo(0, startPosition + distance * ease);
+        
+        if (timeElapsed < duration) {
+          requestAnimationFrame(animation);
+        }
+      };
+
+      requestAnimationFrame(animation);
+    }
+  };
   return (
-    <footer className="w-full bg-footer-bg text-footer-text py-16 px-8">
+    <footer className="w-full bg-black border-t border-white/10 text-white py-16 px-8">
       <div className="max-w-7xl mx-auto">
         {/* Top Section */}
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           {/* Logo */}
           <div className="md:col-span-1">
             <div className="flex flex-col">
-              <span className="text-footer-text text-xl font-sans lowercase tracking-tight">
+              <span className="text-white text-xl font-sans lowercase tracking-tight">
                 massage
               </span>
-              <span className="text-footer-text text-xl font-sans lowercase tracking-tight">
+              <span className="text-white text-xl font-sans lowercase tracking-tight">
                 studio majda
               </span>
             </div>
@@ -22,32 +54,32 @@ const Footer = () => {
           <div className="md:col-span-1">
             <ul className="space-y-3">
               <li>
-                <a href="#contact" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#contact" onClick={(e) => handleSmoothScroll(e, '#contact')} className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80 cursor-pointer">
                   Kontakt oss
                 </a>
               </li>
               <li>
-                <a href="#spa-hours" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#spa-hours" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Åpningstider
                 </a>
               </li>
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Ofte stilte spørsmål
                 </a>
               </li>
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Ledige stillinger
                 </a>
               </li>
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Presse
                 </a>
               </li>
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Mine sider
                 </a>
               </li>
@@ -58,32 +90,32 @@ const Footer = () => {
           <div className="md:col-span-1">
             <ul className="space-y-3">
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Bærekraft
                 </a>
               </li>
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Åpenhetsloven
                 </a>
               </li>
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Brukervilkår
                 </a>
               </li>
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Personvernerklæring
                 </a>
               </li>
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Salgsbetingelser
                 </a>
               </li>
               <li>
-                <a href="#" className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity">
+                <a href="#" className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80">
                   Vilkår og betingelser
                 </a>
               </li>
@@ -94,45 +126,45 @@ const Footer = () => {
           <div className="md:col-span-1">
             <div className="space-y-4">
               <div>
-                <p className="text-footer-text text-sm font-sans font-semibold mb-2">Telefon:</p>
+                <p className="text-gold text-sm font-sans font-semibold mb-2">Telefon:</p>
                 <a
                   href="tel:+381612271205"
-                  className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity"
+                  className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80"
                 >
                   +381 61 227 120 5
                 </a>
               </div>
               <div>
-                <p className="text-footer-text text-sm font-sans font-semibold mb-2">E-post:</p>
+                <p className="text-gold text-sm font-sans font-semibold mb-2">E-post:</p>
                 <a
                   href="mailto:info@example.com"
-                  className="text-footer-text text-sm font-sans hover:opacity-70 transition-opacity"
+                  className="text-white text-sm font-sans hover:text-gold transition-colors duration-300 text-opacity-80"
                 >
                   info@example.com
                 </a>
               </div>
               <div>
-                <p className="text-footer-text text-sm font-sans font-semibold mb-2">Adresse:</p>
-                <p className="text-footer-text text-sm font-sans">Emina Redžepagića 37</p>
-                <p className="text-footer-text text-sm font-sans">Novi Pazar 36300</p>
+                <p className="text-gold text-sm font-sans font-semibold mb-2">Adresse:</p>
+                <p className="text-white text-sm font-sans text-opacity-80">Emina Redžepagića 37</p>
+                <p className="text-white text-sm font-sans text-opacity-80">Novi Pazar 36300</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-footer-text border-opacity-20 pt-8 flex flex-col md:flex-row justify-between items-center gap-8">
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-8">
           {/* Social Media Icons */}
           <div className="flex gap-4">
             {/* Instagram */}
             <a
               href="#"
-              className="w-10 h-10 rounded-full bg-footer-text bg-opacity-10 flex items-center justify-center hover:bg-opacity-20 transition-all"
+              className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:scale-110 transition-all duration-300"
               aria-label="Instagram"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5 text-footer-text"
+                className="h-5 w-5 text-white group-hover:text-black"
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
@@ -143,12 +175,12 @@ const Footer = () => {
             {/* Facebook */}
             <a
               href="#"
-              className="w-10 h-10 rounded-full bg-footer-text bg-opacity-10 flex items-center justify-center hover:bg-opacity-20 transition-all"
+              className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:scale-110 transition-all duration-300"
               aria-label="Facebook"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5 text-footer-text"
+                className="h-5 w-5 text-white"
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
@@ -159,12 +191,12 @@ const Footer = () => {
             {/* TikTok */}
             <a
               href="#"
-              className="w-10 h-10 rounded-full bg-footer-text bg-opacity-10 flex items-center justify-center hover:bg-opacity-20 transition-all"
+              className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:scale-110 transition-all duration-300"
               aria-label="TikTok"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5 text-footer-text"
+                className="h-5 w-5 text-white"
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
@@ -175,12 +207,12 @@ const Footer = () => {
             {/* LinkedIn */}
             <a
               href="#"
-              className="w-10 h-10 rounded-full bg-footer-text bg-opacity-10 flex items-center justify-center hover:bg-opacity-20 transition-all"
+              className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:scale-110 transition-all duration-300"
               aria-label="LinkedIn"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5 text-footer-text"
+                className="h-5 w-5 text-white"
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
@@ -191,12 +223,12 @@ const Footer = () => {
             {/* TripAdvisor */}
             <a
               href="#"
-              className="w-10 h-10 rounded-full bg-footer-text bg-opacity-10 flex items-center justify-center hover:bg-opacity-20 transition-all"
+              className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:scale-110 transition-all duration-300"
               aria-label="TripAdvisor"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5 text-footer-text"
+                className="h-5 w-5 text-white"
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
@@ -207,11 +239,11 @@ const Footer = () => {
 
           {/* Partner Logos */}
           <div className="flex items-center gap-8">
-            <div className="text-footer-text text-sm font-sans">
+            <div className="text-white text-sm font-sans text-opacity-60">
               <span className="text-xl font-bold">N</span>
               <span className="ml-1">Nordic Hotels & Resorts</span>
             </div>
-            <div className="text-footer-text text-sm font-sans">
+            <div className="text-white text-sm font-sans text-opacity-60">
               <span className="text-xl font-bold">W</span>
               <div className="ml-1">
                 <span>Norwegian</span>
